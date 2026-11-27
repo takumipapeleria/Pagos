@@ -1,1 +1,39 @@
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takumi - Transferencias</title>
+<style>
+body{background:#fff3f7;font-family:Arial,sans-serif;text-align:center;color:#333;padding:20px}
+.card{background:white;max-width:400px;margin:40px auto;padding:25px;border-radius:24px;box-shadow:0 4px 20px #efd5df}
+h1{color:#cf7299;font-size:48px;margin-bottom:0}
+.alias{background:#fff3f7;padding:18px 8px;border-radius:12px;font-size:19px;font-weight:bold;overflow-wrap:anywhere}
+button{background:#cf7299;color:white;border:0;padding:16px;border-radius:12px;font-size:18px;width:100%;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>takumi</h1>
+<p>papelería creativa y 3d</p>
+<hr>
+<h2>Pago por transferencia</h2>
+<p>Naranja X</p>
+<p class="alias">takumi.papeleria.3D</p>
+<button onclick="copiar()">Copiar alias</button>
+<p id="mensaje" role="status"></p>
+<p>Ingresá a tu aplicación bancaria, pegá el alias y realizá la transferencia.</p>
+<p>¡Gracias por elegir Takumi! ♡</p>
+</div>
+<script>
+async function copiar(){
+try{
+await navigator.clipboard.writeText("takumi.papeleria.3D");
+document.getElementById("mensaje").textContent="¡Alias copiado correctamente!";
+}catch(error){
+document.getElementById("mensaje").textContent="Seleccioná el alias y copialo manualmente.";
+}
+}
+</script>
+</body>
+</html>
